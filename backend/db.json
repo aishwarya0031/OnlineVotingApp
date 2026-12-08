@@ -1,0 +1,60 @@
+{
+  "election": {
+    "startAt": "2026-12-07T06:22:15.852Z",
+    "endAt": "2026-12-08T06:22:15.852Z"
+  },
+  "candidates": [
+    {
+      "_id": "candidate-rahul",
+      "name": "Rahul Sharma",
+      "description": "Focused on student development and better facilities."
+    },
+    {
+      "_id": "candidate-priya",
+      "name": "Priya Patil",
+      "description": "Working towards more events and student opportunities."
+    },
+    {
+      "_id": "candidate-aarav",
+      "name": "Aarav Desai",
+      "description": "Supporting innovation, teamwork and campus activities."
+    },
+    {
+      "_id": "d7eb6382-0ada-405c-b8cf-4d6a7eafb605",
+      "name": "Neha Kokate",
+      "description": "Focused on the education system."
+    }
+  ],
+  "voters": [
+    "test001",
+    "test002",
+    "test003",
+    "test500"
+  ],
+  "votes": [
+    {
+      "_id": "6f62eacd-487e-4f35-a5a7-00de7f9bb54a",
+      "voterId": "test001",
+      "candidateId": "candidate-rahul",
+      "createdAt": "2026-12-07T06:31:15.824Z"
+    },
+    {
+      "_id": "b213b15b-220a-4811-b2e5-0b9985c0d5b0",
+      "voterId": "test002",
+      "candidateId": "candidate-priya",
+      "createdAt": "2026-12-07T06:32:17.977Z"
+    },
+    {
+      "_id": "bd5f2b3f-0e33-4d37-9a01-86aba63c9f78",
+      "voterId": "test003",
+      "candidateId": "d7eb6382-0ada-405c-b8cf-4d6a7eafb605",
+      "createdAt": "2026-12-07T06:38:53.874Z"
+    },
+    {
+      "_id": "c4529b38-617f-432c-be33-f0e6b14cfee3",
+      "voterId": "test500",
+      "candidateId": "candidate-priya",
+      "createdAt": "2026-12-07T09:01:42.070Z"
+    }
+  ]
+}

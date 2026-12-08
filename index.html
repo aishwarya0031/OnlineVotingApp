@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple online voting application demo.">
+  <title>VoteNow | Online Voting</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✓</span> VoteNow</a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="voterView">Vote</button>
+      <button class="nav-link" data-view="adminView">Admin</button>
+    </nav>
+    <span class="status-pill" id="headerStatus">Checking election…</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR VOICE MATTERS</p>
+        <h1>Make your choice.<br><span>Make a difference.</span></h1>
+        <p class="hero-copy">Review the candidates and cast your vote during the official voting period.</p>
+      </div>
+      <div class="countdown-card">
+        <span class="countdown-label" id="countdownLabel">TIME REMAINING</span>
+        <strong id="countdown">--:--:--</strong>
+        <small id="periodMessage">Loading voting period…</small>
+      </div>
+    </section>
+
+    <section id="voterView" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE CANDIDATES</p>
+          <h2>Choose your candidate</h2>
+        </div>
+        <span class="muted" id="candidateCount">0 candidates</span>
+      </div>
+
+      <div id="voterNotice" class="notice" role="status">Loading election details…</div>
+      <div id="candidateGrid" class="candidate-grid"></div>
+
+      <section id="resultsPanel" class="results-panel hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ELECTION CLOSED</p>
+            <h2>Final results</h2>
+          </div>
+          <span class="status-pill closed">Published</span>
+        </div>
+        <div id="finalResults"></div>
+      </section>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONTROL CENTER</p>
+          <h2>Admin dashboard</h2>
+        </div>
+        <span class="status-pill" id="adminStatus">Admin locked</span>
+      </div>
+
+      <div id="adminLogin" class="panel login-panel">
+        <h3>Admin access</h3>
+        <p class="muted">Enter the demo admin PIN to manage this election.</p>
+        <form id="loginForm" class="inline-form">
+          <label class="sr-only" for="adminPin">Admin PIN</label>
+          <input id="adminPin" type="password" inputmode="numeric" placeholder="Enter admin PIN" required>
+          <button class="button primary" type="submit">Unlock</button>
+        </form>
+        <p class="hint">Demo PIN: <strong>1234</strong>. Change it in <code>js/app.js</code> before presenting.</p>
+        <p id="loginError" class="form-error" aria-live="polite"></p>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total candidates</span><strong id="statCandidates">0</strong></article>
+          <article class="stat-card"><span>Total votes</span><strong id="statVotes">0</strong></article>
+          <article class="stat-card"><span>Election status</span><strong id="statStatus">—</strong></article>
+        </div>
+
+        <div class="admin-grid">
+          <section class="panel">
+            <h3>Manage candidates</h3>
+            <form id="candidateForm" class="stack-form">
+              <label for="candidateName">Candidate name</label>
+              <input id="candidateName" maxlength="60" placeholder="e.g. Priya Sharma" required>
+              <label for="candidateDescription">Description</label>
+              <textarea id="candidateDescription" maxlength="180" rows="3" placeholder="A short introduction" required></textarea>
+              <button class="button primary" type="submit">Add candidate</button>
+            </form>
+            <div id="adminCandidateList" class="admin-list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Voting period</h3>
+            <form id="periodForm" class="stack-form">
+              <label for="startDate">Start date and time</label>
+              <input id="startDate" type="datetime-local" required>
+              <label for="endDate">End date and time</label>
+              <input id="endDate" type="datetime-local" required>
+              <button class="button primary" type="submit">Save voting period</button>
+            </form>
+            <p id="periodError" class="form-error" aria-live="polite"></p>
+            <div class="divider"></div>
+            <h3>Vote counts</h3>
+            <p class="muted small">Admin can view vote counts while voting is open.</p>
+            <div id="adminResults"></div>
+            <button id="resetElection" class="button danger-outline" type="button">Reset all demo data</button>
+          </section>
+        </div>
+        <button id="lockAdmin" class="button secondary lock-button" type="button">Lock admin dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">VoteNow Demo · Built with HTML, CSS and JavaScript</footer>
+
+  <div id="voteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Close dialog">×</button>
+      <p class="eyebrow">CONFIRM YOUR CHOICE</p>
+      <h2 id="modalTitle">Cast your vote</h2>
+      <p id="modalCandidate" class="muted"></p>
+      <form id="voteForm" class="stack-form">
+        <label for="voterId">Your voter ID</label>
+        <input id="voterId" maxlength="40" autocomplete="off" placeholder="Enter your unique voter ID" required>
+        <p class="hint">This demo uses the voter ID to prevent a second vote in this browser. Do not enter real personal information.</p>
+        <button class="button primary" type="submit">Confirm vote</button>
+        <p id="voteError" class="form-error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
