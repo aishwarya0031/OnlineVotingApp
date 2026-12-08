@@ -48,3 +48,5 @@ Admin routes require the `x-admin-pin` request header.
 
 ## Important limitations
 This JSON-file backend is for local demos and learning, not real elections or public production deployment. It has no robust identity verification, and simultaneous requests/processes can cause data consistency problems. Do not store real voter personal information in this demo. A production voting system needs a properly designed database, authentication, authorization, auditing, security review, and concurrency protections.
+
+heheheheh
