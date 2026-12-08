@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Online Voting App (Express + JSON file storage)
 
 A simple educational online voting demo. The existing HTML/CSS/JavaScript frontend is served by an Express backend. Data is stored locally in `backend/db.json`; MongoDB is not required.
@@ -50,3 +51,7 @@ Admin routes require the `x-admin-pin` request header.
 This JSON-file backend is for local demos and learning, not real elections or public production deployment. It has no robust identity verification, and simultaneous requests/processes can cause data consistency problems. Do not store real voter personal information in this demo. A production voting system needs a properly designed database, authentication, authorization, auditing, security review, and concurrency protections.
 
 heheheheh
+=======
+# OnlineVotingApp
+An Online Voting System built using HTML, CSS, JavaScript, Node.js, and Express.js. The application provides a simple and user-friendly platform for conducting digital elections, managing candidates, and securely recording votes.
+
